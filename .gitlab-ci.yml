@@ -1,14 +1,47 @@
-image: node
+default:
+  image: node:22-bookworm-slim
+  before_script:
+    - corepack enable
+    - pnpm install --frozen-lockfile
+  cache:
+    key:
+      files:
+        - pnpm-lock.yaml
+    paths:
+      - .pnpm-store
+
+stages:
+  - test
+  - deploy
+
+lint:
+  stage: test
+  script:
+    - pnpm exec oxlint .
+    - pnpm exec oxfmt --check .
+
+e2e:
+  stage: test
+  script:
+    - apt-get update && apt-get install -y --no-install-recommends bats ca-certificates curl git make
+    # No browser in this image, so the three rendered-DOM tests skip and the
+    # rest still assert against the built output and the preview server.
+    - make test/e2e
+  artifacts:
+    when: on_failure
+    paths:
+      - tests/.server.log
 
 pages:
   stage: deploy
   script:
-    - npm install
-    - npm run build
+    - pnpm build
+    # Pages publishes whatever is in public/. Vite has already copied public/
+    # into dist/ by this point, so the swap loses nothing.
     - rm -rf public
-    - mv build public
+    - mv dist public
   artifacts:
     paths:
       - public
-  only:
-    - main
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
