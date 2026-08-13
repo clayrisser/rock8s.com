@@ -1,9 +1,9 @@
-import React from "react";
-import { ReactComponent as IconDiscord } from "./assets/icons/discord.svg";
-import { ReactComponent as IconTwitter } from "./assets/icons/twitter.svg";
-import { ReactComponent as IconGithub } from "./assets/icons/github.svg";
-import { ReactComponent as IconGitlab } from "./assets/icons/gitlab.svg";
-import "./App.css";
+import React from 'react';
+import IconDiscord from './assets/icons/discord.svg?react';
+import IconTwitter from './assets/icons/twitter.svg?react';
+import IconGithub from './assets/icons/github.svg?react';
+import IconGitlab from './assets/icons/gitlab.svg?react';
+import './App.css';
 
 class App extends React.Component {
   render = () => {
@@ -20,12 +20,7 @@ class App extends React.Component {
             >
               <IconDiscord className="icon" />
             </a>
-            <a
-              href="https://twitter.com/rok8s"
-              title=""
-              target="_blank"
-              rel="noopener noreferrer"
-            >
+            <a href="https://twitter.com/rok8s" title="" target="_blank" rel="noopener noreferrer">
               <IconTwitter className="icon" />
             </a>
             <a
@@ -49,9 +44,7 @@ class App extends React.Component {
         <div className="content">
           <div className="title-holder">
             <h1 style={{ fontSize: 104 }}>rock8s</h1>
-            <p style={{ fontSize: 28 }}>
-              A kubernetes cluster powered by Rancher, OLM and Kops
-            </p>
+            <p style={{ fontSize: 28 }}>A kubernetes cluster powered by Rancher, OLM and Kops</p>
           </div>
           <a href="https://discord.gg/rUTutTY3">
             <div className="cta">Join the Discord</div>
@@ -59,7 +52,7 @@ class App extends React.Component {
         </div>
         <div className="footer">
           <span>
-            A{" "}
+            A{' '}
             <a
               className="underlined"
               href="https://gitlab.com/bitspur"
@@ -67,7 +60,7 @@ class App extends React.Component {
               rel="noopener noreferrer"
             >
               BitSpur
-            </a>{" "}
+            </a>{' '}
             project
           </span>
         </div>

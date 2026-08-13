@@ -3,12 +3,14 @@
   height: 80%;
   margin: auto;
   min-height: 512px;
-  box-shadow: 0px 35px 70px 0px rgb(0, 9, 43), 0px 30px 40px -10px rgba(0, 0, 0, 0.55);
-  background: linear-gradient(180deg, rgb(1, 0, 39) 0%,rgb(25, 0, 165) 100%);
+  box-shadow:
+    0px 35px 70px 0px rgb(0, 9, 43),
+    0px 30px 40px -10px rgba(0, 0, 0, 0.55);
+  background: linear-gradient(180deg, rgb(1, 0, 39) 0%, rgb(25, 0, 165) 100%);
   border-radius: 10px;
   display: flex;
   flex-direction: column;
-  background-image: url("./assets/images/rock8s.jpeg");
+  background-image: url('./assets/images/rock8s.jpeg');
 }
 
 @media screen and (max-width: 512px) {
@@ -109,7 +111,9 @@
   font-weight: bold;
   transform: none;
   box-shadow: 0px 10px 30px 0px rgba(0, 0, 0, 0.1);
-  transition: box-shadow 0.3s cubic-bezier(0.25, 0.25, 0.315, 1.35), transform 0.1s linear;
+  transition:
+    box-shadow 0.3s cubic-bezier(0.25, 0.25, 0.315, 1.35),
+    transform 0.1s linear;
 }
 
 .content .cta:hover {
