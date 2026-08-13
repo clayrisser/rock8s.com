@@ -25,9 +25,12 @@ prepare/asdf:
 prepare/cloc:
 	@$(PKG_INSTALL) cloc
 
+# asdf is deliberately not in this list. It's how `prepare` gets the toolchain
+# onto a dev machine, not something the project needs at run time — a CI image
+# that already ships node and friends should pass this gate.
 .PHONY: configure
 configure:
-	@for cmd in asdf node $(PNPM) $(BATS) $(SHFMT) $(CLOC) jq; do \
+	@for cmd in node $(PNPM) $(BATS) $(SHFMT) $(CLOC) jq; do \
 		command -v $$cmd >/dev/null 2>&1 || { echo "$$cmd is missing, run \`make prepare\`"; exit 1; }; \
 	done
 

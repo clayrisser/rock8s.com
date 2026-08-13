@@ -23,14 +23,13 @@ lint:
 e2e:
   stage: test
   script:
-    - apt-get update && apt-get install -y --no-install-recommends bats ca-certificates curl git make
+    # `make configure` gates on the whole toolchain, so install all of it —
+    # this image has node but nothing else.
+    - apt-get update && apt-get install -y --no-install-recommends
+      bats ca-certificates cloc curl git jq make shfmt
     # No browser in this image, so the three rendered-DOM tests skip and the
     # rest still assert against the built output and the preview server.
     - make test/e2e
-  artifacts:
-    when: on_failure
-    paths:
-      - tests/.server.log
 
 pages:
   stage: deploy
